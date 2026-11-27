@@ -1,0 +1,51 @@
+import ayoubImage from "../assets/ayoub.jpg";
+import studentImage from "../assets/student.jpg";
+
+export const initialEtudiants = [
+  {
+    id: 1,
+    prenom: "Ayoub",
+    nom: "Ben Slama",
+    email: "ayoubenslama58@gmail.com",
+    telephone: "+216 58 000 000",
+    filiere: "Génie Logiciel et Systèmes d'Information",
+    anneeEtude: "2ème année",
+    groupe: "GLSI 2 A",
+    ville: "Ariana",
+    image: ayoubImage,
+  },
+  {
+    id: 2,
+    prenom: "Slim",
+    nom: "Boubaker",
+    email: "slimboubaker@gmail.com",
+    telephone: "+216 99 999 999",
+    filiere: "",
+    anneeEtude: "2ème année",
+    groupe: "GLSI 2",
+    ville: "Mahdia",
+    image: studentImage,
+  },
+  {
+    id: 3,
+    prenom: "Sarra",
+    nom: "Trabelsi",
+    email: "sarra.trabelsi@gmail.com",
+    telephone: "+216 11 111 111",
+    filiere: "Licence Computer Science",
+    anneeEtude: "1ère année",
+    groupe: "LCS 1",
+    image: studentImage,
+  },
+  {
+    id: 4,
+    prenom: "Mariem",
+    nom: "Khalfallh",
+    email: "mariem.khalfallah@gmail.com",
+    telephone: "+216 27 567 890",
+    filiere: "Licence Business Computing",
+    anneeEtude: "2ème année",
+    groupe: "LBC 2",
+    image: studentImage,
+  },
+];

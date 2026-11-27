@@ -4,7 +4,7 @@ function Header() {
   return (
     <header className="header">
       <h1>Liste des étudiants</h1>
-      <p>GLSI 2 - Année universitaire 2026-2027</p>
+      <h3>Année universitaire 2026-2027</h3>
     </header>
   );
 }
