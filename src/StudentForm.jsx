@@ -1,44 +1,87 @@
 import "./StudentForm.css";
 import "./App.css";
 import { useState } from "react";
-function StudentForm({ onAjouterEtudiant }) {
-    const [nom, setNom] = useState("");
-    const [prenom, setPrenom] = useState("");
-    const [email, setEmail] = useState("");
-    const [telephone, setTelephone] = useState("");
-    const [filiere, setFiliere] = useState("");
-    const [anneeEtude, setAnneeEtude] = useState("");
-    const [groupe, setGroupe] = useState("");
-    const [ville, setVille] = useState("");
-    const [image, setImage] = useState("");
-function handleSubmit(e){
+function StudentForm({
+  onAjouterEtudiant,
+  etudiantAModifier,
+  onModifierEtudiant,
+}) {
+  const [nom, setNom] = useState(etudiantAModifier?.nom || "");
+  const [prenom, setPrenom] = useState(etudiantAModifier?.prenom || "");
+  const [email, setEmail] = useState(etudiantAModifier?.email || "");
+  const [telephone, setTelephone] = useState(etudiantAModifier?.telephone || "");
+  const [filiere, setFiliere] = useState(etudiantAModifier?.filiere || "");
+  const [anneeEtude, setAnneeEtude] = useState(etudiantAModifier?.anneeEtude || "");
+  const [groupe, setGroupe] = useState(etudiantAModifier?.groupe || "");
+  const [ville, setVille] = useState(etudiantAModifier?.ville || "");
+  const [image, setImage] = useState(etudiantAModifier?.image || "");
+  const [erreurs, setErreurs] = useState({});
+
+  function validerFormulaire() {
+    const nouvellesErreurs = {};
+    if (!nom.trim()) {
+      nouvellesErreurs.nom = "Nom est obligatoire";
+    }
+    if (!prenom.trim()) {
+      nouvellesErreurs.prenom = "Prénom est obligatoire";
+    }
+    if (!email.trim()) {
+      nouvellesErreurs.email = "Email est obligatoire";
+    }
+    if (!telephone.trim()) {
+      nouvellesErreurs.telephone = "Téléphone est obligatoire";
+    }
+    setErreurs(nouvellesErreurs);
+    return Object.keys(nouvellesErreurs).length === 0;
+  }
+
+  function handleSubmit(e) {
     e.preventDefault();
+    if (!validerFormulaire()) {
+      return;
+    }
+
     const nouvelEtudiant = {
-      nom: nom,
-      prenom: prenom,
-      email: email,
-      telephone: telephone,
-      filiere: filiere,
-      anneeEtude: anneeEtude,
-      groupe: groupe,
-      ville: ville,
-      image: image,
+      nom,
+      prenom,
+      email,
+      telephone,
+      filiere,
+      anneeEtude,
+      groupe,
+      ville,
+      image,
     };
-    console.log("nouvel étudiant ajouté:", nouvelEtudiant);
-    onAjouterEtudiant(nouvelEtudiant);
-}
-    return (
+
+    if (etudiantAModifier) {
+      onModifierEtudiant({
+        ...etudiantAModifier,
+        ...nouvelEtudiant,
+      });
+    } else {
+      console.log("nouvel étudiant ajouté:", nouvelEtudiant);
+      onAjouterEtudiant(nouvelEtudiant);
+    }
+  }
+
+  return (
     <div className="student-form">
-        <h2>Ajouter un étudiant</h2>    
-    <form onSubmit={handleSubmit} className="student-form">
+      <h2>
+        {etudiantAModifier ? "Modifier l'étudiant" : "Ajouter un étudiant"}
+      </h2>
+      <form onSubmit={handleSubmit} className="student-form" noValidate>
         <label htmlFor="nom">nom :</label><br />
         <input value={nom} onChange={(e)=>setNom(e.target.value)} type="text" id="nom" name="nom" required /><br />
+        {erreurs.nom && <p className="error-msg">{erreurs.nom}</p>}
         <label htmlFor="prenom">prenom :</label><br />
         <input value={prenom} onChange={(e)=>setPrenom(e.target.value)} type="text" id="prenom" name="prenom" required /><br />
+        {erreurs.prenom && <p className="error-msg">{erreurs.prenom}</p>}
         <label htmlFor="email">email :</label><br />
         <input value={email} onChange={(e)=>setEmail(e.target.value)} type="email" id="email" name="email" required /><br />
+        {erreurs.email && <p className="error-msg">{erreurs.email}</p>}
         <label htmlFor="telephone">telephone :</label><br />
         <input value={telephone} onChange={(e)=>setTelephone(e.target.value)} type="tel" id="telephone" name="telephone" required /><br />
+        {erreurs.telephone && <p className="error-msg">{erreurs.telephone}</p>}
         <label htmlFor="filiere">filiere :</label><br />
         
         <select value={filiere} onChange={(e)=>setFiliere(e.target.value)} id="filiere" name="filiere" required><br />
@@ -63,7 +106,9 @@ function handleSubmit(e){
                 setImage(URL.createObjectURL(fichier));
             } 
          }} type="file" accept="image/*" /><br /><br/>
-        <button className="btn-add" type="submit">+ Ajouter un étudiant</button>
+        <button className="btn-add" type="submit">
+          {etudiantAModifier ? "Modifier" : "+ Ajouter un étudiant"}
+        </button>
         
 
     </form> </div>

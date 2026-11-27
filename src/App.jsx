@@ -10,6 +10,7 @@ import StudentForm from "./StudentForm.jsx";
 function App() {
   const [etudiants, setEtudiants] = useState([
     {
+      id: 1,
       prenom: "Ayoub",
       nom: "Ben Slama",
       email: "ayoubenslama58@gmail.com",
@@ -21,6 +22,7 @@ function App() {
       image: ayoubImage,
     },
     {
+      id: 2,
       prenom: "Slim",
       nom: "Boubaker",
       email: "slimboubaker@gmail.com",
@@ -32,6 +34,7 @@ function App() {
       image: studentImage,
     },
     {
+      id: 3,
       prenom: "Sarra",
       nom: "Trabelsi",
       email: "sarra.trabelsi@gmail.com",
@@ -42,6 +45,7 @@ function App() {
       image: studentImage,
     },
     {
+      id: 4,
       prenom: "Mariem",
       nom: "Khalfallh",
       email: "mariem.khalfallah@gmail.com",
@@ -54,6 +58,7 @@ function App() {
   ]);
 
   const [filtreFiliere, setFiltreFiliere] = useState("");
+  const [etudiantAModifier, setEtudiantAModifier] = useState(null);
 
   function ajouterEtudiant(nouvelEtudiant) {
     const etiudiantAvecId = {
@@ -70,22 +75,19 @@ function App() {
     );
   }
 
-  function modifierEtudiant(emailAModifier) {
-    const etudiant = etudiants.find((e) => e.email === emailAModifier);
-    const nouveauPrenom = window.prompt(
-      "Entrez le nouveau prénom de l'étudiant :",
-      etudiant ? etudiant.prenom : ""
-    );
+  function modifierEtudiant(etudiant) {
+    setEtudiantAModifier(etudiant);
+  }
 
-    if (nouveauPrenom && nouveauPrenom.trim() !== "") {
-      setEtudiants(
-        etudiants.map((e) =>
-          e.email === emailAModifier
-            ? { ...e, prenom: nouveauPrenom.trim() }
-            : e
-        )
-      );
-    }
+  function enregistrerModification(etudiantModifie) {
+    setEtudiants((anciensEtudiants) =>
+      anciensEtudiants.map((etudiant) =>
+        etudiant.id === etudiantAModifier.id
+          ? { ...etudiantModifie, id: etudiant.id }
+          : etudiant
+      )
+    );
+    setEtudiantAModifier(null);
   }
 
   const etudiantsFiltres = etudiants.filter((etudiant) =>
@@ -96,8 +98,11 @@ function App() {
     <div className="app">
       <Header />
       <Navbar />
-      <StudentForm 
+      <StudentForm
+        key={etudiantAModifier ? etudiantAModifier.id : "nouveau"}
         onAjouterEtudiant={ajouterEtudiant}
+        etudiantAModifier={etudiantAModifier}
+        onModifierEtudiant={enregistrerModification}
       />
       <main className="main-content">
         <div className="toolbar">
@@ -122,7 +127,8 @@ function App() {
           {etudiantsFiltres.length > 0 ? (
             etudiantsFiltres.map((etudiant) => (
               <StudentCard
-                key={etudiant.email}
+                key={etudiant.id}
+                etudiant={etudiant}
                 prenom={etudiant.prenom}
                 nom={etudiant.nom}
                 email={etudiant.email}

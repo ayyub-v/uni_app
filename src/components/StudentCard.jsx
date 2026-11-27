@@ -37,7 +37,7 @@ function StudentCard(props) {
           Contacter
         </a>
 
-        <button className="btn-secondary" onClick={() => props.onModifier(props.email)}>
+        <button className="btn-secondary" onClick={() => props.onModifier(props.etudiant)}>
           Modifier
         </button>
       </div>
