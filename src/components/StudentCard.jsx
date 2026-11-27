@@ -48,7 +48,7 @@ function StudentCard(props) {
       </div>
 
       <div className="card-actions-bottom">
-        <button className="btn-delete" onClick={() => props.onSupprimer(props.email)}>
+        <button className="btn-delete" onClick={() => props.onSupprimer(props.etudiant.id)}>
           Supprimer
         </button>
       </div>

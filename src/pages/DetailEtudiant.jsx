@@ -6,7 +6,9 @@ function DetailEtudiant() {
   const { id } = useParams();
   const { etudiants } = useContext(StudentContext);
 
-  const etudiant = etudiants.find((etudiant) => etudiant.id === Number(id));
+  const etudiant = etudiants.find(
+    (etudiant) => String(etudiant.id) === String(id)
+  );
 
   if (!etudiant) {
     return (
